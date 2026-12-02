@@ -1,0 +1,19 @@
+yaml
+name: Build VPK
+on: [workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: vitasdk/vitasdk:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies and build
+        run: |
+          vdpm install libvita2d libpng libjpeg-turbo zlib freetype bzip2
+          sh scripts/build.sh
+      - name: Upload VPK
+        uses: actions/upload-artifact@v4
+        with:
+          name: vita-cam-vpk
+          path: dist/vita-cam.vpk
